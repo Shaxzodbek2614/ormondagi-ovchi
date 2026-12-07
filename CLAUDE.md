@@ -48,6 +48,16 @@ Asosiy fayllar: `config.js` (urug‘, CONFIG, profil), `world-map.js` (balandlik
 - **Daraxt LOD:** har 60 metrli katakda yaqin va uzoq `InstancedMesh` (`lodTiles`, `LOD_DISTANCE`), `updateDetailTiles()` almashtiradi. Ko‘rinishni o‘zgartirganda `obstacleGrid`, `coverGrid`, tana radiusi va joylash tsikllariga tegmang.
 - **Hayvon modeli:** `loft`ga `ridge`, `stripe`, `paint` qo‘shilgan (standart qiymatda ovchi avatari o‘zgarmaydi). Modelda bo‘g‘in nuqtalari, oyoq uchi balandligi va `hit*` qutilari o‘yin mantig‘i: ko‘rinishni yaxshilaganda ularni saqlang. Bug‘u, tog‘ echkisi va quyon yangi shaklda, qolgan hayvonlar va qurollar hali eski.
 
+## Kompyuter dasturi (`desktop/`)
+
+Steam uchun Electron dasturi. O‘yin kodi bitta, dastur saytdagi fayllarni o‘zgartirmaydi.
+
+- `npm run build` (`build.mjs`) `index.html`, `css/`, `js/`ni `desktop/app/`ga ko‘chiradi va CDN manzillarini (Three.js, PeerJS, MQTT) `app/vendor/`ga almashtiradi: dastur internetsiz ochiladi. Versiya `desktop/package.json`dagidan farq qilsa yig‘ish to‘xtaydi. Three.js yoki boshqa kutubxonani yangilasangiz, ikkala joyni birga o‘zgartiring.
+- `main.js` fayllarni `app://game/` manzilidan beradi, `preload.js` sahifaga `window.desktop` beradi. `lobby.js` xona havolasini `window.desktop.shareUrl` (sayt) bilan yasaydi: do‘st brauzerdan ham kira oladi.
+- `npm start` dasturni ochadi, `npm run package:mac` `desktop/out/`ga `.app` yig‘adi.
+- O‘z-o‘zini tekshirish: `OVCHI_CHECK=<papka>` bilan ishga tushsa, yuklanishni tekshiradi, xona ochadi, skrinshot va `report.json` yozib yopiladi. `OVCHI_OFFLINE=1` internetni to‘sadi, `OVCHI_ROOM_WAIT` xonani necha ms ochiq tutishini beradi (do‘st kirishini sinash uchun).
+- `app/`, `out/`, `node_modules/` git’ga kirmaydi.
+
 ## Sinash
 
 - Brauzer paneli `file://`ni data sahifa qiladi va nisbiy fayllar yuklanmaydi. Mahalliy server kerak: `.claude/launch.json`da `python3 -m http.server 8642`, sinovdan keyin o‘chiring.

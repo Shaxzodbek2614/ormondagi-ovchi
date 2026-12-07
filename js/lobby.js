@@ -61,7 +61,9 @@ function setLobbyStatus(text) {
 
 function renderLobby() {
   ui.lobbyCode.textContent = roomCode;
-  ui.lobbyLink.value = `${location.origin}${location.pathname}${ROOM_HASH}${roomCode}`;
+  // Kompyuter dasturida sahifa app:// manzilida ochiladi: do'stga saytdagi havola beriladi
+  const base = window.desktop?.shareUrl ?? `${location.origin}${location.pathname}`;
+  ui.lobbyLink.value = `${base}${ROOM_HASH}${roomCode}`;
   ui.lobbyPlayers.replaceChildren(...[...network.roster.values()].map((member) => {
     const item = document.createElement('li');
     item.textContent = member.name + (member.id === HOST_ID ? ' (xost)' : '') + (member.id === network.myId ? ' · siz' : '');

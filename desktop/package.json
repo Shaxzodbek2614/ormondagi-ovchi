@@ -1,0 +1,22 @@
+{
+  "name": "ormondagi-ovchi",
+  "productName": "Ormondagi Ovchi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "O'rmondagi ovchi: kompyuter dasturi",
+  "main": "main.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && electron .",
+    "check": "node build.mjs && OVCHI_CHECK=out/check electron .",
+    "check:offline": "node build.mjs && OVCHI_CHECK=out/check-offline OVCHI_OFFLINE=1 electron .",
+    "package:mac": "node build.mjs && electron-packager . \"Ormondagi Ovchi\" --platform=darwin --arch=arm64 --out=out --overwrite --prune=false --ignore=\"^/(build\\\\.mjs|out|node_modules|\\\\.gitignore)($|/)\""
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.6.1",
+    "mqtt": "5.10.1",
+    "peerjs": "1.5.4",
+    "three": "0.160.0"
+  }
+}
