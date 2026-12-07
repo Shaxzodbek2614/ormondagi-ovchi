@@ -83,7 +83,7 @@ Steam uchun Electron dasturi. O‘yin kodi bitta, dastur saytdagi fayllarni o‘
 1. `BUILD` va CSS versiyasini oshiring, kerakli fayllarni aniq nomi bilan commit qiling, `git push origin main`.
 2. Pages qurilishi 1 daqiqadan 10 daqiqagacha cho‘ziladi. Tayyorligini yangi fayl mazmuni bo‘yicha tekshiring: 404 sahifa ham katta hajmli, `wc -c` aldaydi.
 3. Sayt `max-age=600` bilan keshlanadi: foydalanuvchilarga sahifani yangilashni ayting.
-4. Claude havolasi uchun `index.html`dan doctype, html, head, body va meta teglarini olib tashlang, sahifani `files` bilan publish qiling.
+4. Claude havolasi (slug `96d5825b-51f8-4e7e-b3bd-b66bb2c74b47`): `index.html` nusxasiga `<title>`dan keyin `<meta name="claude:search" ...>` qo‘shing va `publish_files` bilan `css/style.css` hamda hamma `js/*.js` fayllar bilan birga yuboring (oldin `get_artifact` va `list_files`). Doctype va boshqa teglar qoladi. Havola kirishni talab qiladi, brauzer panelida ochib tekshirib bo‘lmaydi.
 
 ## Saboqlar
 
