@@ -450,7 +450,7 @@ function placeMarker(element, point, text, color) {
   const y = behind ? 0.92 : clamp(0.5 - markerProjection.y * 0.5, 0.08, 0.92);
   element.style.transform = `translate(${x * window.innerWidth}px, ${y * window.innerHeight}px) translate(-50%, -50%)`;
   element.style.color = color;
-  if (element.textContent !== text) element.textContent = text;
+  setText(element, text);
 }
 
 function updateMarkers() {

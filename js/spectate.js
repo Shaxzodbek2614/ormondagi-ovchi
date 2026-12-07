@@ -62,5 +62,5 @@ function downBannerText() {
 function updateDownBanner() {
   if (!player.down) return;
   const text = downBannerText();
-  if (ui.downBanner.textContent !== text) ui.downBanner.textContent = text;
+  setText(ui.downBanner, text);
 }

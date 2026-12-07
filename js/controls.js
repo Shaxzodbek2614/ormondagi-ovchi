@@ -310,6 +310,9 @@ function showSettings() {
   for (const button of ui.qualityButtons.children) {
     button.setAttribute('aria-pressed', String(button.dataset.quality === quality));
   }
+  for (const button of ui.languageButtons.children) {
+    button.setAttribute('aria-pressed', String(button.dataset.language === i18n.lang));
+  }
 }
 
 function changeSetting(name, value) {
@@ -325,6 +328,17 @@ ui.qualityButtons.replaceChildren(...Object.entries(QUALITY).map(([key, { label 
   button.addEventListener('click', () => {
     changeSetting('quality', key);
     applyQuality();
+  });
+  return button;
+}));
+
+ui.languageButtons.replaceChildren(...Object.entries(LANGUAGES).map(([key, label]) => {
+  const button = document.createElement('button');
+  button.textContent = label;
+  button.dataset.language = key;
+  button.addEventListener('click', () => {
+    setLanguage(key);
+    changeSetting('language', key);
   });
   return button;
 }));
@@ -388,7 +402,8 @@ function shopRow(title, note, label, disabled, onClick) {
   const name = document.createElement('b');
   name.textContent = title;
   const small = document.createElement('small');
-  small.textContent = note;
+  // Har bo'lak alohida matn: tarjima jadvalida ularni alohida topish oson
+  small.append(...[note].flat().flatMap((part, index) => (index ? [' ', part] : [part])));
   const button = document.createElement('button');
   button.textContent = label;
   button.disabled = disabled;
@@ -406,7 +421,7 @@ function weaponRow(id) {
   const title = stats.level ? `${stats.name} +${stats.level}` : stats.name;
   const numbers = `Zarba ${stats.power.toFixed(1)} · Magazin ${stats.magazine} · O‘qlash ${stats.reloadTime.toFixed(1)} s`;
   const key = WEAPON_ORDER.indexOf(id) + 1;
-  return shopRow(title, `${stats.note} ${numbers}. ${key} tugmasi.`, label, (owned && maxed) || profile.coins < price, () => buyWeaponStep(id));
+  return shopRow(title, [stats.note, `${numbers}.`, `${key} tugmasi.`], label, (owned && maxed) || profile.coins < price, () => buyWeaponStep(id));
 }
 
 function gearRow(item) {

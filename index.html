@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>O‘rmondagi ovchi</title>
 
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 
 <!-- Three.js CDN'dan olinadi. O'yindagi barcha model, tekstura va ovozlar kod bilan yasaladi. -->
 <script type="importmap">
@@ -176,6 +176,10 @@
       <span class="setting-head">Grafika sifati</span>
       <div class="segmented" id="qualityButtons"></div>
     </div>
+    <div class="setting">
+      <span class="setting-head" translate="no">Til · Language</span>
+      <div class="segmented" id="languageButtons" translate="no"></div>
+    </div>
     <button class="primary" id="settingsCloseBtn">Tayyor</button>
   </div>
 </section>
@@ -317,10 +321,12 @@
   window.THREE = THREE;
   window.mergeGeometries = mergeGeometries;
 
-  const BUILD = 10; // yangi versiya chiqqanda oshiriladi: brauzer eski fayllarni ishlatmasligi uchun
+  const BUILD = 11; // yangi versiya chiqqanda oshiriladi: brauzer eski fayllarni ishlatmasligi uchun
 
   const files = [
     'config.js',
+    'lang-en.js',
+    'i18n.js',
     'world-map.js',
     'scene.js',
     'shapes.js',

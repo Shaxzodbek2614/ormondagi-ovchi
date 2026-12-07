@@ -39,7 +39,8 @@ module.exports = async function check(win) {
     report.loaded = await ready();
     await wait(1500);
     report.page = await run(`({ title: document.title, three: THREE.REVISION, animals: animals.length,
-      desktop: !!window.desktop, origin: location.origin })`);
+      desktop: !!window.desktop, origin: location.origin, lang: i18n.lang, system: navigator.language,
+      missing: [...i18n.missing] })`);
     await shot('menu.png');
 
     if (!offline && report.loaded) {

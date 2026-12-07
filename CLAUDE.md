@@ -17,7 +17,7 @@ Brauzerda ishlaydigan 3D ov o‘yini. Three.js, build bosqichi yo‘q. Foydalanu
 - Yangi fayl qo‘shsangiz, `index.html`dagi ro‘yxatga yozing.
 - Har chiqishda `index.html`dagi `BUILD` va `style.css?v=` raqamini oshiring, aks holda brauzer eski fayllarni ishlatadi.
 
-Asosiy fayllar: `config.js` (urug‘, CONFIG, profil), `world-map.js` (balandlik, daryo, ko‘l, o‘tish joylari), `scene.js` (sharoit qatlamlari, fasl shaderi), `animals.js` (SPECIES, Animal, Waterfowl, Fish), `dog.js`, `weapons.js`, `game.js` (raund, natija), `day-cycle.js` (raund ichida kun o‘tishi), `missions.js`, `fishing.js`, `placeables.js` (minora, tuzoq, gulxan), `boat.js` (qayiq va ko‘prikchalar), `progress.js` (daraja, trofey), `map.js` (xarita, kompas), `bots.js` (bot sheriklar), `team-missions.js`, `network.js`, `relay.js`, `team-round.js`, `team-chat.js` (tez xabarlar, `sendToTeam`), `team-battle.js` (jamoa jangi: ovchiga o‘q tegishi, lagerda turish), `spectate.js` (yiqilganda sherikni kuzatish), `lobby.js`, `controls.js` (tugmalar, do‘kon, jihoz tanlash), `main.js` (sikl).
+Asosiy fayllar: `config.js` (urug‘, CONFIG, profil), `lang-en.js` va `i18n.js` (tarjima), `world-map.js` (balandlik, daryo, ko‘l, o‘tish joylari), `scene.js` (sharoit qatlamlari, fasl shaderi), `animals.js` (SPECIES, Animal, Waterfowl, Fish), `dog.js`, `weapons.js`, `game.js` (raund, natija), `day-cycle.js` (raund ichida kun o‘tishi), `missions.js`, `fishing.js`, `placeables.js` (minora, tuzoq, gulxan), `boat.js` (qayiq va ko‘prikchalar), `progress.js` (daraja, trofey), `map.js` (xarita, kompas), `bots.js` (bot sheriklar), `team-missions.js`, `network.js`, `relay.js`, `team-round.js`, `team-chat.js` (tez xabarlar, `sendToTeam`), `team-battle.js` (jamoa jangi: ovchiga o‘q tegishi, lagerda turish), `spectate.js` (yiqilganda sherikni kuzatish), `lobby.js`, `controls.js` (tugmalar, do‘kon, jihoz tanlash), `main.js` (sikl).
 
 ## Muhim tushunchalar
 
@@ -47,6 +47,14 @@ Asosiy fayllar: `config.js` (urug‘, CONFIG, profil), `world-map.js` (balandlik
 - **Ko‘rinish (shakllar):** `shapes.js`da `surface`, `tube`, `lump`, `mergeGroups` va kod bilan chizilgan teksturalar (`barkMaterial`, `leafMaterial`, `needleMaterial`, `stoneMaterial`). Bezak tasodifi `artRandom`/`artRange` va `valueNoise`dan olinadi, `Math.random`dan emas: aks holda dunyo urug‘i ketma-ketligi siljiydi va `PROTOCOL_VERSION`ni oshirish kerak bo‘ladi.
 - **Daraxt LOD:** har 60 metrli katakda yaqin va uzoq `InstancedMesh` (`lodTiles`, `LOD_DISTANCE`), `updateDetailTiles()` almashtiradi. Ko‘rinishni o‘zgartirganda `obstacleGrid`, `coverGrid`, tana radiusi va joylash tsikllariga tegmang.
 - **Hayvon modeli:** `loft`ga `ridge`, `stripe`, `paint` qo‘shilgan (standart qiymatda ovchi avatari o‘zgarmaydi). Modelda bo‘g‘in nuqtalari, oyoq uchi balandligi va `hit*` qutilari o‘yin mantig‘i: ko‘rinishni yaxshilaganda ularni saqlang. Bug‘u, tog‘ echkisi va quyon yangi shaklda, qolgan hayvonlar va qurollar hali eski.
+
+## Tarjima (`i18n.js`, `lang-en.js`)
+
+- Kod matnni o‘zbekcha yozishda davom etadi. `i18n.js` ekranga chiqqan matnni `MutationObserver` bilan tanlangan tilga almashtiradi, jadval `lang-en.js`da (`LANG_EN`). Canvas’ga chiziladigan matn uchun `t(text)`.
+- **Yangi matn qo‘shsangiz, `lang-en.js`ga ham yozing.** `{}` o‘zgaruvchi qism: `'{} yiqildi': '{} is down'`. `{}` ichidagi hayvon yoki missiya nomi o‘zi ham tarjima qilinadi. ` · ` va yangi qator bilan ulangan matn bo‘laklab tarjima qilinadi.
+- Sinov: til `en` bo‘lganda topilmagan matnlar `i18n.missing`ga yig‘iladi (ismlar, `Shift`, `Tab` kutilgan).
+- Kodda `el.textContent !== text` bilan solishtirmang: ekranda tarjima turadi va har kadrda qayta yoziladi. `setText(el, text)` ishlating.
+- Ism kabi tarjima qilinmasligi kerak bo‘lgan joyga `translate="no"`. Til `profile.settings.language`da: saytda doim `uz`, dasturda tizim tili o‘zbekcha bo‘lmasa `en`. `uz` tanlanganda kuzatuvchi o‘chiq, sayt ilgarigidek ishlaydi.
 
 ## Kompyuter dasturi (`desktop/`)
 

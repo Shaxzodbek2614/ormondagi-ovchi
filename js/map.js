@@ -77,7 +77,8 @@ function drawDot(pen, x, z, color, radius = 5) {
   pen.fill();
 }
 
-function drawLabel(pen, x, z, text, color) {
+function drawLabel(pen, x, z, label, color) {
+  const text = t(label);
   pen.font = '600 12px "Avenir Next", "Segoe UI", sans-serif';
   pen.textAlign = 'center';
   pen.lineWidth = 3;
@@ -185,7 +186,7 @@ function updateCompass() {
   pen.textAlign = 'center';
   pen.fillStyle = '#f3ead6';
   for (const [bearing, label] of COMPASS_MARKS) {
-    if (Math.abs(angleDelta(heading, bearing)) < COMPASS_SPAN) pen.fillText(label, place(bearing), 15);
+    if (Math.abs(angleDelta(heading, bearing)) < COMPASS_SPAN) pen.fillText(t(label), place(bearing), 15);
   }
 
   // Eng yaqin o'tish joyi va sheriklar

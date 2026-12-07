@@ -114,6 +114,7 @@ const ui = {
   volumeInput: byId('volumeInput'),
   volumeValue: byId('volumeValue'),
   qualityButtons: byId('qualityButtons'),
+  languageButtons: byId('languageButtons'),
   settingsCloseBtn: byId('settingsCloseBtn'),
   startBtn: byId('startBtn'),
   resumeBtn: byId('resumeBtn'),
@@ -184,7 +185,7 @@ function updateTimeHud() {
 
 function setHint(text) {
   ui.hint.hidden = !text;
-  if (text && ui.hint.textContent !== text) ui.hint.textContent = text;
+  if (text) setText(ui.hint, text);
 }
 
 /** Shamol ko'rsatkichi, shovqin darajasi va o'yinchining holati. */
@@ -194,7 +195,7 @@ function updateFieldHud(hidden) {
   ui.noiseFill.style.transform = `scaleX(${clamp(player.noise / 1.5, 0.03, 1)})`;
   const stance = [player.crouching && 'Egilgan', hidden && 'Butada', player.onTower && 'Minorada', player.inBoat && 'Qayiqda', player.lampOn && 'Chiroq']
     .filter(Boolean).join(' · ');
-  if (ui.stanceLine.textContent !== stance) ui.stanceLine.textContent = stance;
+  setText(ui.stanceLine, stance);
 }
 
 /** Nuqta o'yinchining qarash yo'nalishidan qaysi burchakda: 0 = oldinda, + = o'ngda. */
@@ -211,7 +212,7 @@ function updateThreatHud(attacker) {
   if (!attacker) return;
 
   const text = `${attacker.spec.name} hujum qilmoqda!`;
-  if (ui.warning.textContent !== text) ui.warning.textContent = text;
+  setText(ui.warning, text);
   const angle = angleFromView(attacker.pos.x, attacker.pos.z);
   if (Math.abs(angle) > 0.5) {
     ui.threat.hidden = false;

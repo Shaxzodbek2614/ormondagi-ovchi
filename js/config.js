@@ -100,7 +100,8 @@ const DEFAULT_PROFILE = {
   trophies: { kills: {}, headshots: 0, longestShot: 0 },
   nickname: '',
   medkits: 0,
-  settings: { sensitivity: 1, volume: 0.8, quality: IS_TOUCH_DEVICE ? 'low' : 'high' },
+  // Saytda o'zbekcha, kompyuter dasturida tizim tili o'zbekcha bo'lmasa inglizcha
+  settings: { sensitivity: 1, volume: 0.8, quality: IS_TOUCH_DEVICE ? 'low' : 'high', language: window.desktop && !/^uz/i.test(navigator.language) ? 'en' : 'uz' },
   setup: { time: 'day', weather: 'clear', season: 'summer', wind: 'breeze', difficulty: 'normal', duration: '180' },
 };
 
